@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan Unban WhatsApp - DILZX Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #25D366, #128C7E);
+            color: white;
+            padding: 20px 0;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            background: white;
+            color: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .vip-badge {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.3);
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .info-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .info-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .info-box h2 {
+            color: #128C7E;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box h2 i {
+            color: #25D366;
+        }
+        
+        .step {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .step:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        .step h3 {
+            display: inline;
+            font-size: 1.2rem;
+            color: #333;
+        }
+        
+        .step p {
+            margin-top: 10px;
+            color: #555;
+            padding-left: 40px;
+        }
+        
+        /* Form Box */
+        .form-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-box h2 {
+            color: #128C7E;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #25D366;
+            box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.2);
+        }
+        
+        .preview-box {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+            border-left: 4px solid #25D366;
+        }
+        
+        .preview-box h4 {
+            color: #128C7E;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .preview-box p {
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+        
+        .subject-preview {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: #0d6e1f;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #25D366, #128C7E);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to right, #20c65a, #0e7a6a);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #f1f1f1;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        /* Result Box */
+        .result-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            display: none;
+        }
+        
+        .result-box.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .result-icon {
+            font-size: 3.5rem;
+            color: #25D366;
+            margin-bottom: 20px;
+        }
+        
+        .result-header h2 {
+            color: #128C7E;
+            font-size: 2rem;
+        }
+        
+        .result-content {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .result-item {
+            margin-bottom: 15px;
+            display: flex;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            min-width: 120px;
+            color: #333;
+        }
+        
+        .result-value {
+            color: #555;
+            flex: 1;
+            word-break: break-all;
+        }
+        
+        .instructions {
+            background: #e8f5e9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .instructions h3 {
+            color: #128C7E;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 40px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .disclaimer {
+            background: #fff8e1;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #7d6c00;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .success-rate {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            color: #25D366;
+            font-weight: 600;
+        }
+        
+        .subject-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .subject-option input[type="radio"] {
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>DILZX Unban WhatsApp</h1>
+                        <p>Layanan VIP Unban Akun WhatsApp Terblokir</p>
+                    </div>
+                </div>
+                <div class="vip-badge">
+                    <i class="fas fa-crown"></i> LAYANAN VIP
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="info-box">
+                <h2><i class="fas fa-info-circle"></i> Panduan Unban WhatsApp</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Isi Formulir</h3>
+                    <p>Masukkan email dan nomor WhatsApp Anda yang terblokir. Email akan digunakan untuk menerima balasan dari tim WhatsApp.</p>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Tinjau Pesan</h3>
+                    <p>Pesan permohonan unban telah disiapkan secara otomatis. Anda dapat menyesuaikan pesan jika diperlukan.</p>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Pilih Subjek Email</h3>
+                    <p>Subjek email telah diatur dengan teks permohonan unban sesuai instruksi. Ini akan membantu tim WhatsApp memahami permintaan Anda.</p>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h3>Kirim ke WhatsApp Support</h3>
+                    <p>Klik tombol "Kirim Permohonan" untuk membuka aplikasi email dengan pesan yang sudah disiapkan. Tinggal klik "Kirim" di aplikasi email Anda.</p>
+                </div>
+                
+                <div class="success-rate">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Success Rate: 85% dengan metode ini</span>
+                </div>
+            </div>
+            
+            <div class="form-box">
+                <h2><i class="fas fa-envelope"></i> Formulir Permohonan Unban</h2>
+                
+                <form id="unbanForm">
+                    <div class="form-group">
+                        <label for="userEmail"><i class="fas fa-envelope"></i> Email Anda *</label>
+                        <input type="email" id="userEmail" placeholder="nama@email.com" required>
+                        <small>Email untuk menerima balasan dari WhatsApp</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="whatsappNumber"><i class="fab fa-whatsapp"></i> Nomor WhatsApp Terblokir *</label>
+                        <input type="text" id="whatsappNumber" placeholder="+6281234567890" required>
+                        <small>Masukkan nomor dengan kode negara (contoh: +62)</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Subjek Email *</label>
+                        <div class="subject-option">
+                            <input type="radio" id="subjectOption1" name="subjectOption" value="custom" checked>
+                            <label for="subjectOption1">Gunakan subjek khusus (direkomendasikan)</label>
+                        </div>
+                        <div class="subject-option">
+                            <input type="radio" id="subjectOption2" name="subjectOption" value="standard">
+                            <label for="subjectOption2">Gunakan subjek standar</label>
+                        </div>
+                        <div class="subject-preview" id="subjectPreview">
+                            <strong>Subjek email yang akan dikirim:</strong><br>
+                            Halo tim dukungan WhatsApp , akun WhatsApp saya di blokir permanen dan tidak bisa lagi menggunakan WhatsApp , saya yakin ini adalah kesalahan sistem WhatsApp, mohon tinjau kembali akun saya dan segera selesaikan masalah ini, terima kasih
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customMessage"><i class="fas fa-edit"></i> Pesan Tambahan (Opsional)</label>
+                        <textarea id="customMessage" rows="3" placeholder="Tambahkan detail lain jika diperlukan..."></textarea>
+                    </div>
+                    
+                    <div class="preview-box">
+                        <h4><i class="fas fa-eye"></i> Pratinjau Isi Email yang Akan Dikirim:</h4>
+                        <p id="messagePreview">Halo tim dukungan WhatsApp, akun WhatsApp saya di blokir permanen dan tidak bisa lagi menggunakan WhatsApp, saya yakin ini adalah kesalahan sistem WhatsApp, mohon tinjau kembali akun saya dan segera selesaikan masalah ini, terima kasih</p>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Kirim Permohonan
+                        </button>
+                        <button type="button" id="resetBtn" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div id="resultBox" class="result-box">
+            <div class="result-header">
+                <div class="result-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Permohonan Berhasil Disiapkan!</h2>
+                <p>Ikuti langkah-langkah berikut untuk mengirim permohonan unban Anda</p>
+            </div>
+            
+            <div class="result-content">
+                <div class="result-item">
+                    <div class="result-label">Email Tujuan:</div>
+                    <div class="result-value" id="resultEmail">1623149169058678@support.whatsapp.com</div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-label">Subjek Email:</div>
+                    <div class="result-value" id="resultSubject">Halo tim dukungan WhatsApp , akun WhatsApp saya di blokir permanen dan tidak bisa lagi menggunakan WhatsApp , saya yakin ini adalah kesalahan sistem WhatsApp, mohon tinjau kembali akun saya dan segera selesaikan masalah ini, terima kasih</div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-label">Nomor WhatsApp:</div>
+                    <div class="result-value" id="resultNumber"></div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-label">Email Anda:</div>
+                    <div class="result-value" id="resultUserEmail"></div>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-list-ol"></i> Langkah Selanjutnya:</h3>
+                <ol>
+                    <li>Aplikasi email default di perangkat Anda akan terbuka dengan pesan yang sudah disiapkan</li>
+                    <li>Periksa kembali isi email sebelum mengirim</li>
+                    <li>Klik tombol "Kirim" di aplikasi email Anda</li>
+                    <li>Tunggu balasan dari tim WhatsApp di email yang Anda berikan</li>
+                    <li>Biasanya dibutuhkan waktu 24-48 jam untuk mendapatkan respons</li>
+                </ol>
+            </div>
+            
+            <div class="button-group">
+                <button id="openEmailBtn" class="btn btn-primary">
+                    <i class="fas fa-envelope-open-text"></i> Buka di Aplikasi Email
+                </button>
+                <button id="copyMessageBtn" class="btn btn-secondary">
+                    <i class="far fa-copy"></i> Salin Pesan & Subjek
+                </button>
+            </div>
+        </div>
+        
+        <div class="disclaimer">
+            <p><strong>Penting:</strong> Layanan ini hanya membantu menyiapkan pesan permohonan unban. Kami tidak berafiliasi dengan WhatsApp Inc. Kesuksesan permohonan tergantung pada kebijakan tim support WhatsApp. Jangan gunakan layanan ini untuk akun yang diblokir karena pelanggaran berat seperti spam atau aktivitas ilegal.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 DILZX Solutions - Layanan Unban WhatsApp VIP. Semua hak dilindungi.</p>
+            <p>Layanan ini gratis dan tidak dikenakan biaya apapun.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Elemen DOM
+        const unbanForm = document.getElementById('unbanForm');
+        const messagePreview = document.getElementById('messagePreview');
+        const subjectPreview = document.getElementById('subjectPreview');
+        const resultBox = document.getElementById('resultBox');
+        const resultNumber = document.getElementById('resultNumber');
+        const resultSubject = document.getElementById('resultSubject');
+        const resultUserEmail = document.getElementById('resultUserEmail');
+        const resetBtn = document.getElementById('resetBtn');
+        const openEmailBtn = document.getElementById('openEmailBtn');
+        const copyMessageBtn = document.getElementById('copyMessageBtn');
+        const subjectOption1 = document.getElementById('subjectOption1');
+        const subjectOption2 = document.getElementById('subjectOption2');
+        
+        // Email tujuan WhatsApp support
+        const supportEmail = "1623149169058678@support.whatsapp.com";
+        
+        // Teks unban default (isi pesan)
+        const defaultMessage = "Halo tim dukungan WhatsApp, akun WhatsApp saya di blokir permanen dan tidak bisa lagi menggunakan WhatsApp, saya yakin ini adalah kesalahan sistem WhatsApp, mohon tinjau kembali akun saya dan segera selesaikan masalah ini, terima kasih";
+        
+        // Subjek khusus sesuai permintaan
+        const customSubject = "Halo tim dukungan WhatsApp , akun WhatsApp saya di blokir permanen dan tidak bisa lagi menggunakan WhatsApp , saya yakin ini adalah kesalahan sistem WhatsApp, mohon tinjau kembali akun saya dan segera selesaikan masalah ini, terima kasih";
+        
+        // Subjek standar
+        const standardSubject = "Permohonan Unban Akun WhatsApp";
+        
+        // Update pratinjau pesan saat form berubah
+        document.getElementById('customMessage').addEventListener('input', updatePreview);
+        document.getElementById('whatsappNumber').addEventListener('input', updatePreview);
+        subjectOption1.addEventListener('change', updatePreview);
+        subjectOption2.addEventListener('change', updatePreview);
+        
+        function updatePreview() {
+            const whatsappNumber = document.getElementById('whatsappNumber').value;
+            const customMessage = document.getElementById('customMessage').value;
+            const useCustomSubject = subjectOption1.checked;
+            
+            // Update subjek preview
+            if (useCustomSubject) {
+                subjectPreview.innerHTML = `<strong>Subjek email yang akan dikirim:</strong><br>${customSubject}`;
+            } else {
+                const subjectWithNumber = whatsappNumber ? `${standardSubject} (${whatsappNumber})` : standardSubject;
+                subjectPreview.innerHTML = `<strong>Subjek email yang akan dikirim:</strong><br>${subjectWithNumber}`;
+            }
+            
+            // Update isi pesan preview
+            let finalMessage = defaultMessage;
+            
+            if (whatsappNumber) {
+                finalMessage = finalMessage.replace("akun WhatsApp saya", `akun WhatsApp saya (${whatsappNumber})`);
+            }
+            
+            if (customMessage) {
+                finalMessage += `\n\nInformasi tambahan: ${customMessage}`;
+            }
+            
+            messagePreview.textContent = finalMessage;
+        }
+        
+        // Kirim formulir
+        unbanForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userEmail = document.getElementById('userEmail').value;
+            const whatsappNumber = document.getElementById('whatsappNumber').value;
+            const customMessage = document.getElementById('customMessage').value;
+            const useCustomSubject = subjectOption1.checked;
+            
+            // Tentukan subjek email
+            let subject = useCustomSubject ? customSubject : standardSubject;
+            if (!useCustomSubject && whatsappNumber) {
+                subject = `${subject} (${whatsappNumber})`;
+            }
+            
+            // Buat pesan akhir
+            let finalMessage = defaultMessage;
+            
+            if (whatsappNumber) {
+                finalMessage = finalMessage.replace("akun WhatsApp saya", `akun WhatsApp saya (${whatsappNumber})`);
+            }
+            
+            if (customMessage) {
+                finalMessage += `\n\nInformasi tambahan: ${customMessage}`;
+            }
+            
+            // Tambahkan informasi kontak
+            finalMessage += `\n\nEmail untuk konfirmasi: ${userEmail}`;
+            finalMessage += `\n\nTerima kasih atas perhatiannya.`;
+            
+            // Simpan data untuk digunakan nanti
+            window.unbanData = {
+                userEmail,
+                whatsappNumber,
+                finalMessage,
+                subject
+            };
+            
+            // Tampilkan hasil
+            resultNumber.textContent = whatsappNumber || "Tidak diisi";
+            resultSubject.textContent = subject;
+            resultUserEmail.textContent = userEmail;
+            
+            // Tampilkan kotak hasil
+            resultBox.classList.add('show');
+            
+            // Scroll ke hasil
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Reset formulir
+        resetBtn.addEventListener('click', function() {
+            unbanForm.reset();
+            subjectOption1.checked = true;
+            updatePreview();
+            resultBox.classList.remove('show');
+        });
+        
+        // Buka aplikasi email
+        openEmailBtn.addEventListener('click', function() {
+            if (!window.unbanData) return;
+            
+            const { finalMessage, subject } = window.unbanData;
+            
+            // Encode untuk URL mailto
+            const encodedSubject = encodeURIComponent(subject);
+            const encodedBody = encodeURIComponent(finalMessage);
+            
+            // Buat link mailto
+            const mailtoLink = `mailto:${supportEmail}?subject=${encodedSubject}&body=${encodedBody}`;
+            
+            // Buka aplikasi email
+            window.location.href = mailtoLink;
+        });
+        
+        // Salin pesan ke clipboard
+        copyMessageBtn.addEventListener('click', function() {
+            if (!window.unbanData) return;
+            
+            const { finalMessage, subject } = window.unbanData;
+            const textToCopy = `To: ${supportEmail}\nSubject: ${subject}\n\n${finalMessage}`;
+            
+            navigator.clipboard.writeText(textToCopy)
+                .then(() => {
+                    // Tampilkan feedback
+                    const originalText = copyMessageBtn.innerHTML;
+                    copyMessageBtn.innerHTML = '<i class="fas fa-check"></i> Disalin!';
+                    copyMessageBtn.style.background = '#4CAF50';
+                    
+                    setTimeout(() => {
+                        copyMessageBtn.innerHTML = originalText;
+                        copyMessageBtn.style.background = '';
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.error('Gagal menyalin teks: ', err);
+                    alert('Gagal menyalin teks ke clipboard. Silakan salin secara manual.');
+                });
+        });
+        
+        // Inisialisasi pratinjau
+        updatePreview();
+        
+        // Tambahkan konfirmasi sebelum meninggalkan halaman jika form telah diisi
+        window.addEventListener('beforeunload', function(e) {
+            const userEmail = document.getElementById('userEmail').value;
+            const whatsappNumber = document.getElementById('whatsappNumber').value;
+            
+            if (userEmail || whatsappNumber) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>
